@@ -1,5 +1,5 @@
 import { nanoid } from "nanoid"
 
-export const generateNanoId = (length) =>{
+export const generateNanoId = (length: number): string =>{
     return nanoid(length);
 }
