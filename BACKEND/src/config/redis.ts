@@ -1,18 +1,15 @@
-import Redis from "ioredis";
+import {Redis} from "ioredis";
+import { env } from "./env.js";
 
-const redis = new Redis(process.env.REDIS_URL, {
+const redis = new Redis(env.REDIS_URL, {
     maxRetriesPerRequest: null,
     enableReadyCheck: true,
     retryStrategy(times){
         return Math.min(times*100, 2000);
     },
-    reconnectOnError(err) {
-    const targetError = 'READONLY';
-    if (err.message.includes(targetError)) {
-      return true; // reconnect on this specific error
+    reconnectOnError(err){
+      return err.message.includes("READONLY");
     }
-    return false;
-  }
 });
 
 redis.on("connect", ()=>console.log("redis connected"));
