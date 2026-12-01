@@ -1,9 +1,10 @@
+import type { Request, Response, NextFunction } from "express";
 import redis from "../config/redis.js";
 
 const WINDOW_SECONDS = 60;
 const MAX_REQUESTS = 10;
 
-const rateLimiter = async(req, res, next) =>{
+const rateLimiter = async(req: Request, res: Response, next: NextFunction) =>{
     try{
         const userId = req.userId;
         const key = `rate_limit:${userId}`;
